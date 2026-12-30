@@ -1,1 +1,0 @@
-import{D as e}from"./index-DhF6IqNz.js";const i=.01;function C(f,o){const t=e(f),s=t>0?Math.min(t,e(o.fixedFee)+t*e(o.percentFee,0,100)/100):0,n=o.physicalFunding?Math.min(t-s,t*i):0,a=(t-s-n)*e(o.fxSpread,0,100)/100,c=Math.max(0,t-s-n-a),r=t-c;return{fee:s,tax:n,fxCost:a,netReceived:c,totalCost:r,totalCostPct:t>0?r/t*100:0}}export{C as t};
