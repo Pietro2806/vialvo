@@ -134,6 +134,16 @@ async function use(page, label) {
     await page.waitForFunction((l) => document.documentElement.lang === l, lang);
   }
   must(true, `${label}: Spanish, Portuguese and English`);
+  // The switch in the header, beside the demonstration mark, on the home screen.
+  await page.goto(`${url}#/dashboard`);
+  for (const [lang, mark] of [['pt', 'Demonstração'], ['en', 'Demo'], ['es', 'Demostración']]) {
+    await page.getByTestId('lang-switch').click();
+    await page.locator(`.lang-list button[lang="${lang}"]`).click();
+    await page.waitForFunction((l) => document.documentElement.lang === l, lang);
+    const shown = await page.locator('.demo-pill').textContent();
+    must(shown.trim() === mark && (await page.getByTestId('lang-switch').textContent()).trim().toUpperCase() === lang.toUpperCase(),
+      `${label}: header switch to ${lang} (${shown.trim()})`);
+  }
 }
 
 const sizes = [
