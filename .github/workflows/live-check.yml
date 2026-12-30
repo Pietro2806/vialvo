@@ -1,0 +1,28 @@
+name: Live check
+on: [push, page_build, workflow_dispatch]
+concurrency:
+  group: live-check
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  check:
+    # A private repository would spend paid minutes and has no public address to test.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium webkit
+      - run: |
+          name="${GITHUB_REPOSITORY#*/}"
+          case "$name" in
+            *.github.io) export SITE_URL="https://$name/" ;;
+            *) export SITE_URL="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/$name/" ;;
+          esac
+          node .github/live-check/check.mjs
+        env:
+          WEBKIT: '1'

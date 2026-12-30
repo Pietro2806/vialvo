@@ -1,0 +1,37 @@
+{
+  "name": "VIALVO (demo)",
+  "short_name": "VIALVO",
+  "description": "Demostración con datos ficticios: finanzas, patrimonio, educación y planificación de regreso.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "es",
+  "background_color": "#041c0e",
+  "theme_color": "#041c0e",
+  "categories": [
+    "finance",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

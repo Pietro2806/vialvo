@@ -1,0 +1,1 @@
+const t=[{id:"year",items:["plan","costs","reserve","tax"]},{id:"half",items:["banking","health","credit","housing"]},{id:"quarter",items:["transfer","contracts","records"]},{id:"month",items:["address","cash","copies"]},{id:"after",items:["budget","review"]}],a=t.flatMap(e=>e.items.map(s=>`${e.id}.${s}`));export{a as C,t as a};
