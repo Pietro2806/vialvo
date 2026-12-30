@@ -121,7 +121,16 @@ async function features(page, label) {
 
 async function use(page, label) {
   await page.goto(url);
-  await page.getByTestId('welcome-skip').click();
+  // If the first screen never comes, say what the browser was looking at instead of only timing out.
+  await page.getByTestId('welcome-skip').click().catch(async (error) => {
+    const seen = await page.evaluate(async () => ({
+      url: location.href, title: document.title, text: document.body.innerText.replace(/\s+/g, ' ').slice(0, 300),
+      stored: Object.keys(localStorage), workers: (await navigator.serviceWorker.getRegistrations()).length,
+      scripts: [...document.scripts].map((s) => s.src.split('/').pop()),
+    }));
+    console.log(`::error title=Live check::${label}: no welcome screen. ${JSON.stringify({ ...seen, problems: problems.slice(0, 5) })}`);
+    throw error;
+  });
   await page.getByTestId('route-lead').waitFor();
   await page.getByTestId('nav-return').click();
   await page.getByTestId('monthly-cost').fill('2350');
